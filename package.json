@@ -1,0 +1,32 @@
+{
+  "name": "data-processing-cli",
+  "version": "1.0.0",
+  "description": "Interactive command-line application that performs various useful data processing operations",
+  "author": "Howlight",
+  "license": "ISC",
+  "private": true,
+
+  "type": "module",
+  "main": "src/main.js",
+
+  "engines": {
+    "node": ">=24.10.0",
+    "npm": ">=10.9.2"
+  },
+
+  "scripts": {
+    "start": "node src/main.js"
+  },
+
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/howlight/data-processing-cli.git"
+  },
+
+  "keywords": [
+    "nodejs",
+    "cli",
+    "streams",
+    "data-processing"
+  ]
+}
