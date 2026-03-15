@@ -1,6 +1,7 @@
 import readline from 'readline';
+import { up, cd, ls } from './navigation.js';
 
-export function startRepl(currentDir) {
+export function startRepl(state) {
   const rl = readline.createInterface({
     input: process.stdin,
     output: process.stdout,
@@ -9,7 +10,7 @@ export function startRepl(currentDir) {
 
   rl.prompt();
 
-  rl.on('line', (line) => {
+  rl.on('line', async (line) => {
     const input = line.trim();
 
     if (input === '.exit') {
@@ -21,17 +22,36 @@ export function startRepl(currentDir) {
     const command = parts[0];
     const args = parts.slice(1);
 
-    const allowedCommands = ['cd', 'ls', 'up'];
+    try {
+      switch (command) {
+        case 'up':
+          up(state);
+          break;
 
-    if (!allowedCommands.includes(command)) {
-      console.log('Invalid input');
-      rl.prompt();
-      return;
+        case 'cd':
+          if (!args[0]) {
+            console.log('Invalid input');
+            rl.prompt();
+            return;
+          }
+          await cd(state, args[0]);
+          break;
+
+        case 'ls':
+          await ls(state);
+          break;
+
+        default:
+          console.log('Invalid input');
+          rl.prompt();
+          return;
+      }
+
+      console.log(`You are currently in ${state.currentDir}`);
+
+    } catch {
+      console.log('Operation failed');
     }
-
-    console.log(`Command: ${command}`);
-    console.log(`Args:`, args);
-    console.log(`You are currently in ${currentDir}`);
 
     rl.prompt();
   });

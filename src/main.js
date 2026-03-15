@@ -1,9 +1,11 @@
 import os from 'os';
 import { startRepl } from './repl.js';
 
-const currentDir = os.homedir();
+const state = {
+  currentDir: os.homedir()
+};
 
 console.log('Welcome to Data Processing CLI!');
-console.log(`You are currently in ${currentDir}`);
+console.log(`You are currently in ${state.currentDir}`);
 
-startRepl(currentDir);
+startRepl(state);
