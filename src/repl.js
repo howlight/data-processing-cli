@@ -10,4 +10,20 @@ export function startRepl() {
 
   rl.prompt();
 
+  rl.on('line', (line) => {
+    const input = line.trim();
+
+    if (input === '.exit') {
+      console.log('Thank you for using Data Processing CLI!');
+      process.exit();
+    }
+
+    rl.prompt();
+  })
+
+  rl.on('SIGINT', () => {
+    console.log('Thank you for using Data Processing CLI!');
+    process.exit();
+  });
+
 }
